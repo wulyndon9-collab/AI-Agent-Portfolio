@@ -10,7 +10,7 @@ const escapeHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const tags=p=>`<div class="taglist">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>`
 function tile(p){
  return `<article class="card">
- <a class="cover" href="#${p.id}" aria-label="体验 ${p.name}"><img src="${p.img}.png" alt="" width="1984" height="800"></a>
+ <a class="cover" href="#${p.id}" aria-label="体验 ${p.name}"><img src="${p.img}.webp" alt="" width="1984" height="800"></a>
  <div class="copy"><h2>${p.name}<small>${p.cn}</small></h2><p>${p.desc}</p>${tags(p)}
  <div class="actions"><a class="btn primary" href="#${p.id}">${icon('play')}体验 Demo</a>${source(p)}</div></div></article>`
 }
@@ -19,7 +19,7 @@ function home(){
  <div class="eyebrow">SELECTED PROJECTS</div>
  <h1>AI Agent 作品集<b>.</b></h1><p>从足球赛事分析到系统运维，探索智能体如何做决策。</p></div></div>
  <div class="wrap"><div class="grid">${projects.map(tile).join('')}</div>
- <section class="about"><h2>关于这份作品集</h2><p>这里收录了两个公开项目的交互演示。为方便在线体验，作品集将足球模型的计算结果做成逐篇回放，并将运维流程做成可操作的审批沙盒。GitHub 链接指向 Wulyndon 账号下保留原提交历史的副本。</p>
+ <section class="about"><h2>关于这份作品集</h2><p><a href="Wulyndon-AI-Portfolio.pdf" target="_blank" rel="noopener">查看两页 PDF 作品集</a></p><p>这里收录了两个公开项目的交互演示。为方便在线体验，作品集将足球模型的计算结果做成逐篇回放，并将运维流程做成可操作的审批沙盒。GitHub 链接指向 Wulyndon 账号下保留原提交历史的副本。</p>
  <p>原项目由 CHINAITENGINEER 发布，分别为 ${projects.map(p=>`<a href="${originRepo+p.repo}" target="_blank" rel="noopener">${p.name}</a>`).join(' 和 ')}。</p></section></div>`
  draw()
 }
